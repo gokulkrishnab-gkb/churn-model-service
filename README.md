@@ -25,3 +25,10 @@ Run locally: `uvicorn churn_service.api:app --reload`, then open http://127.0.0.
 | `POST /predict` | Takes a customer's 19 fields and returns the churn probability and whether it is above the 0.28 threshold |
 
 Inputs are validated: unknown category values or negative numbers are rejected with a 422 error before they reach the model. A customer from the held-out test set returns 0.6843, matching the notebook.
+
+## Tests
+Run `python -m pytest`. The 10 tests check that:
+- predictions match the notebook's on 5 held-out customers (within 1e-6)
+- the 0.28 threshold decision is applied correctly
+- the API health endpoint works and `/predict` reproduces the notebook's probability
+- invalid input (unknown category, negative numbers, missing fields) is rejected with a 422 error
