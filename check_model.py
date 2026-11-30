@@ -1,13 +1,16 @@
 import json
 
-import joblib
 import pandas as pd
 
-model = joblib.load("models/churn_model.joblib")
+from churn_service.model import predict_proba, score_customer
+
 rows = pd.DataFrame(json.load(open("tests/sample_customers.json")))
 expected = rows.pop("expected_probability")
 
-pred = model.predict_proba(rows)[:, 1]
-print("new:     ", pred.round(4))
-print("notebook:", expected.round(4).to_numpy())
-print("max difference:", abs(pred - expected).max())
+pred = predict_proba(rows)
+max_diff = (pred - expected).abs().max()
+print("max difference:", max_diff)
+assert max_diff < 1e-6, "predictions differ from the notebook"
+print("parity check passed")
+
+print(score_customer(rows.iloc[1].to_dict()))
