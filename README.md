@@ -37,3 +37,10 @@ Run `python -m pytest`. The 10 tests check that:
 Run locally: `python -m streamlit run app.py`. Enter a customer's account details and services and get the predicted churn probability and whether the customer is above the 0.28 retention-offer threshold. The app calls the same scoring module as the API, so both give identical results.
 
 ![App screenshot](docs/app.png)
+
+## Docker
+
+docker build -t churn-service .
+docker run --rm -p 8501:8501 churn-service
+
+Then open http://localhost:8501. The image pins Python 3.12 and the package versions in `requirements.txt`, so the model loads the same way on any machine. The same image runs the API:
