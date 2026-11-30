@@ -32,3 +32,8 @@ Run `python -m pytest`. The 10 tests check that:
 - the 0.28 threshold decision is applied correctly
 - the API health endpoint works and `/predict` reproduces the notebook's probability
 - invalid input (unknown category, negative numbers, missing fields) is rejected with a 422 error
+
+## Web app
+Run locally: `python -m streamlit run app.py`. Enter a customer's account details and services and get the predicted churn probability and whether the customer is above the 0.28 retention-offer threshold. The app calls the same scoring module as the API, so both give identical results.
+
+![App screenshot](docs/app.png)
