@@ -1,5 +1,6 @@
 # Churn Model Service
 
+**Live app:** [app-url](https://churn-model-service-bxxhuzz5dce8pnz7r6eneh.streamlit.app/)  *(free hosting: if the app has been idle it may take a moment to wake up)*
 *Work in progress.*
 
 A customer-churn model (logistic regression, trained in [churn-prediction](https://github.com/gokulkrishnab-gkb/churn-prediction)) served as a REST API and web app, with tests, Docker and MLflow tracking.
@@ -44,3 +45,4 @@ docker build -t churn-service .
 docker run --rm -p 8501:8501 churn-service
 
 Then open http://localhost:8501. The image pins Python 3.12 and the package versions in `requirements.txt`, so the model loads the same way on any machine. The same image runs the API:
+
